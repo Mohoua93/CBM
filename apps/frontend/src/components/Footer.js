@@ -56,8 +56,8 @@ function Footer() {
               +33 6 67 86 27 28
             </a>
 
-            <a href="mailto:contact@cbmservicesandcar.fr" className="footer__link">
-              contact@cbmservicesandcar.fr
+            <a href="mailto:reservation@cbmservicesandcar.fr" className="footer__link">
+              reservation@cbmservicesandcar.fr
             </a>
           </div>
         </div>
