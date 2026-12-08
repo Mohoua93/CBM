@@ -335,7 +335,7 @@ function Contact() {
                   <div className="contact-info__item">
                     <MailIcon />
                     <a href="mailto:reservation@cbmservicesandcar.fr">
-                      contact@cbmservicesandcar.fr
+                      reservation@cbmservicesandcar.fr
                     </a>
                   </div>
                 </motion.article>
