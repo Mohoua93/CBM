@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
-import logo from "../assets/logo-animation.jpeg";
+import logo from "../assets/logo-navbar.jpeg";
 import "../styles/Header.css";
 
 function Header() {
