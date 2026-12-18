@@ -1,185 +1,112 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import homeCopy from "../data/homeCopy";
+import hero from "../assets/home/hero.jpg";
+import privateImage from "../assets/home/transport.jpg";
+import disposition from "../assets/home/disposition.jpg";
+import concierge from "../assets/home/concierge.jpg";
+import greeter from "../assets/home/greeter.jpg";
+import fleet from "../assets/home/fleet.jpg";
 import "../styles/Home.css";
 
-// --- COMPOSANTS ICONES ---
-function CarIcon() {
+const services = [
+  { path: "/transport-prive", image: privateImage },
+  { path: "/mise-a-disposition", image: disposition },
+  { path: "/conciergerie", image: concierge },
+  { path: "/greeter", image: greeter }
+];
+
+function Arrow({ down = false }) {
   return (
-    <svg viewBox="0 0 64 64" className="service-card__icon" aria-hidden="true">
-      <path
-        d="M16 38h32l-4-14a4 4 0 0 0-4-3H24a4 4 0 0 0-4 3l-4 14Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M14 38h36a4 4 0 0 1 4 4v8h-6v-4H16v4h-6v-8a4 4 0 0 1 4-4Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-      <circle cx="20" cy="50" r="3" fill="currentColor" />
-      <circle cx="44" cy="50" r="3" fill="currentColor" />
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={down ? "cbm-arrow cbm-arrow--down" : "cbm-arrow"}>
+      <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function BellIcon() {
-  return (
-    <svg viewBox="0 0 64 64" className="service-card__icon" aria-hidden="true">
-      <path
-        d="M32 14a10 10 0 0 0-10 10v4c0 5-2 9-5 12l-3 3h36l-3-3c-3-3-5-7-5-12v-4a10 10 0 0 0-10-10Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M26 47a6 6 0 0 0 12 0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-      <circle
-        cx="32"
-        cy="10"
-        r="3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg viewBox="0 0 64 64" className="service-card__icon" aria-hidden="true">
-      <circle
-        cx="32"
-        cy="32"
-        r="18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M32 22v12l8 5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function GreeterIcon() {
-  return (
-    <svg viewBox="0 0 64 64" className="service-card__icon" aria-hidden="true">
-      <path
-        d="M32 20a6 6 0 1 0-6-6 6 6 0 0 0 6 6Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M18 50v-4a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M42 26l6 6-6 6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-// --- COMPOSANT HOME ---
 function Home() {
-  const { t } = useTranslation();
+  const { i18n } = useTranslation();
+  const copy = homeCopy[(i18n.resolvedLanguage || i18n.language || "fr").split("-")[0]] || homeCopy.fr;
 
   return (
-    <main className="home">
-      {/* 1. HERO SECTION */}
-      <section className="home__hero">
-        <div className="home__hero-content">
-          <h1 className="home__title">
-            {t("home.hero.titleLine1")}
-            <br />
-            {t("home.hero.titleLine2")}
-          </h1>
-
-          <p className="home__subtitle">{t("home.hero.subtitle")}</p>
+    <main className="cbm-home">
+      <section className="cbm-hero" aria-labelledby="home-title">
+        <img className="cbm-hero__image" src={hero} alt="" fetchPriority="high" />
+        <div className="cbm-hero__shade" />
+        <div className="cbm-hero__inner">
+          <div className="cbm-hero__copy">
+            <p className="cbm-eyebrow cbm-hero__eyebrow"><span />{copy.eyebrow}</p>
+            <h1 id="home-title">{copy.title}<em>{copy.accent}</em></h1>
+            <p className="cbm-hero__intro">{copy.intro}</p>
+            <div className="cbm-hero__actions">
+              <Link className="cbm-button cbm-button--gold" to="/reservation">{copy.book}<Arrow /></Link>
+              <a className="cbm-button cbm-button--ghost" href="#home-services">{copy.discover}</a>
+            </div>
+          </div>
+          <div className="cbm-hero__foot">
+            <a href="#home-services"><Arrow down />{copy.scroll}</a>
+            <span>{copy.region}</span>
+          </div>
         </div>
       </section>
 
-      {/* 2. CTA MOBILE / DESKTOP */}
-      <section className="home__cta">
-        <div className="home__actions">
-          <Link to="/reservation" className="home__btn home__btn--gold">
-            {t("home.hero.bookingButton")}
-          </Link>
-
-          <Link to="/contact" className="home__btn home__btn--outline">
-            {t("home.hero.contactButton")}
-          </Link>
+      <section id="home-services" className="cbm-services">
+        <div className="cbm-wrap">
+          <div className="cbm-section-heading">
+            <div>
+              <p className="cbm-eyebrow">{copy.servicesLabel}</p>
+              <h2>{copy.servicesTitle} <em>{copy.servicesAccent}</em></h2>
+            </div>
+            <p className="cbm-section-heading__intro">{copy.servicesIntro}</p>
+          </div>
+          <div className="cbm-service-grid">
+            {services.map((service, index) => (
+              <Link className="cbm-service" key={service.path} to={service.path}>
+                <div className="cbm-service__image">
+                  <img src={service.image} alt="" loading="lazy" />
+                  <span className="cbm-service__number">0{index + 1}</span>
+                </div>
+                <div className="cbm-service__body">
+                  <h3>{copy.services[index][0]}</h3>
+                  <p>{copy.services[index][1]}</p>
+                  <span className="cbm-service__link">{copy.more}<Arrow /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 3. NOS SERVICES */}
-      <section className="home__services">
-        <div className="section-heading">
-          <h2>{t("home.services.title")}</h2>
+      <section className="cbm-fleet">
+        <div className="cbm-fleet__visual"><img src={fleet} alt="" loading="lazy" /></div>
+        <div className="cbm-fleet__copy">
+          <p className="cbm-eyebrow">{copy.fleetLabel}</p>
+          <h2>{copy.fleetTitle}</h2>
+          <p>{copy.fleetText}</p>
+          <Link className="cbm-button cbm-button--gold" to="/flotte">{copy.fleetButton}<Arrow /></Link>
         </div>
+      </section>
 
-        <div className="services-grid">
-          <Link to="/transport-prive" className="service-card">
-            <div className="service-card__icon-wrap">
-              <CarIcon />
+      <section className="cbm-signature">
+        <div className="cbm-wrap">
+          <p className="cbm-eyebrow">{copy.signatureLabel}</p>
+          <h2>{copy.signatureTitle}</h2>
+          <div className="cbm-values">
+            {copy.values.map(([title, text], index) => (
+              <div className="cbm-value" key={index}>
+                <span>0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="cbm-closing">
+            <h2>{copy.closing}</h2>
+            <div className="cbm-closing__actions">
+              <Link className="cbm-button cbm-button--gold" to="/reservation">{copy.book}<Arrow /></Link>
+              <Link className="cbm-button cbm-button--ghost" to="/contact">{copy.contact}</Link>
             </div>
-
-            <h3>{t("home.services.privateTransport.title")}</h3>
-            <p>{t("home.services.privateTransport.description")}</p>
-          </Link>
-
-          <Link to="/conciergerie" className="service-card">
-            <div className="service-card__icon-wrap">
-              <BellIcon />
-            </div>
-
-            <h3>{t("home.services.concierge.title")}</h3>
-            <p>{t("home.services.concierge.description")}</p>
-          </Link>
-
-          <Link to="/greeter" className="service-card">
-            <div className="service-card__icon-wrap">
-              <GreeterIcon />
-            </div>
-
-            <h3>{t("home.services.greeter.title", "Service Greeter")}</h3>
-
-            <p>
-              {t(
-                "home.services.greeter.description",
-                "Un accueil personnalisé et privilégié dès votre arrivée pour une transition fluide et sans attente."
-              )}
-            </p>
-          </Link>
-
-          <Link to="/mise-a-disposition" className="service-card">
-            <div className="service-card__icon-wrap">
-              <ClockIcon />
-            </div>
-
-            <h3>{t("home.services.availability.title")}</h3>
-            <p>{t("home.services.availability.description")}</p>
-          </Link>
+          </div>
         </div>
       </section>
     </main>

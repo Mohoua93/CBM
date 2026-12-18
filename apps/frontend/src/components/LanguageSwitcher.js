@@ -28,6 +28,7 @@ function LanguageSwitcher() {
           type="button"
           onClick={() => changeLanguage(language.code)}
           aria-label={language.label}
+          aria-pressed={(i18n.resolvedLanguage || i18n.language || "fr").split("-")[0] === language.code}
           title={language.label}
         >
           {language.flag}

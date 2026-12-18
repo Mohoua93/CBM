@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import logo from "../assets/logo-navbar.jpeg";
+import homeLogo from "../assets/logo-navbar-transparent.png";
 import "../styles/Header.css";
 
 function Header() {
@@ -43,14 +44,14 @@ function Header() {
 
   return (
     <header
-      className={`header ${
+      className={`header ${location.pathname === "/" ? "header--home" : ""} ${
         scrolled ? "header--scrolled" : "header--transparent"
       }`}
     >
       <div className="header__container">
         <NavLink to="/" className="header__logo" onClick={closeMenu}>
           <img
-            src={logo}
+            src={location.pathname === "/" ? homeLogo : logo}
             alt="CBM Services & Cars"
             className="header__logo-image"
           />

@@ -1,5 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
 import Home from "../pages/Home";
 import About from "../pages/About";
@@ -19,33 +18,11 @@ import MercedesClasseV from "../pages/MercedesClasseV";
 import RangeRover from "../pages/RangeRover";
 
 import ScrollToTop from "../components/ScrollToTop";
-import IntroAnimation from "../components/IntroAnimation";
 
 function AppRouter() {
-  const location = useLocation();
-  const [showIntro, setShowIntro] = useState(false);
-
-  useEffect(() => {
-    const hasSeenIntro = sessionStorage.getItem("hasSeenIntro");
-
-    if (location.pathname === "/" && !hasSeenIntro) {
-      setShowIntro(true);
-      sessionStorage.setItem("hasSeenIntro", "true");
-
-      const timer = setTimeout(() => {
-        setShowIntro(false);
-      }, 2800);
-
-      return () => clearTimeout(timer);
-    }
-
-    setShowIntro(false);
-  }, [location.pathname]);
-
   return (
     <>
       <ScrollToTop />
-      {showIntro && <IntroAnimation />}
 
       <Routes>
         {/* ROUTES PRINCIPALES */}

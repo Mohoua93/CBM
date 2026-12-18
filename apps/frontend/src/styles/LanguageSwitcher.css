@@ -17,3 +17,11 @@
 .language-switcher button:hover {
   transform: scale(1.1);
 }
+.language-switcher button {
+  min-width: 28px;
+  min-height: 32px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.language-switcher button[aria-pressed="true"] { border-color: #d3b580; }
+.language-switcher button:focus-visible { outline: 2px solid #d3b580; outline-offset: 2px; }
