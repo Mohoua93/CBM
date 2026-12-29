@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
-import logo from "../assets/logo-navbar.jpeg";
-import homeLogo from "../assets/logo-navbar-transparent.png";
+import logo from "../assets/logo-navbar-transparent.png";
 import "../styles/Header.css";
 
 function Header() {
@@ -51,7 +50,7 @@ function Header() {
       <div className="header__container">
         <NavLink to="/" className="header__logo" onClick={closeMenu}>
           <img
-            src={location.pathname === "/" ? homeLogo : logo}
+            src={logo}
             alt="CBM Services & Cars"
             className="header__logo-image"
           />
