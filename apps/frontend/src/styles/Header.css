@@ -5,13 +5,8 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  transition:
-    background 1.2s cubic-bezier(0.4, 0, 0.2, 1),
-    padding 1.2s cubic-bezier(0.4, 0, 0.2, 1),
-    backdrop-filter 1.2s cubic-bezier(0.4, 0, 0.2, 1),
-    border-bottom 1.2s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 15px 0;
+  transition: background 250ms ease, padding 250ms ease;
+  padding: 14px 0;
 }
 
 /* ÉTAT INITIAL : Transparent total sur le Hero */
@@ -37,13 +32,14 @@
 }
 
 .header__container {
-  max-width: 1440px;
+  width: min(100% - 112px, 1440px);
+  max-width: none;
   margin: 0 auto;
-  padding: 0 48px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  height: 54px;
 }
 
 /* --- LOGO --- */
@@ -70,16 +66,16 @@
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: clamp(12px, 1.5vw, 26px);
 }
 
 .header__link {
-  color: #f5f1e8 !important;
+  color: #f5efe5 !important;
   text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font: 500 0.79rem/1.4 Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: 0.065em;
+  white-space: nowrap;
   position: relative;
   padding: 5px 0;
   transition: color 0.25s ease;
@@ -110,11 +106,40 @@
   color: #c9a24b !important;
 }
 
+.header__link--active::after {
+  height: 1px;
+  background: #d3b580;
+}
+
+.header__link[href="/reservation"] {
+  padding: 10px 15px;
+  border: 1px solid #d3b580;
+  color: #e4c99b !important;
+}
+
+.header__link[href="/reservation"]::after {
+  display: none;
+}
+
+.header a:focus-visible {
+  outline: 2px solid #d3b580;
+  outline-offset: 4px;
+}
+
 /* --- SÉLECTEUR DE LANGUES --- */
 .header__languages {
-  margin-left: 15px;
+  margin-left: 0;
   display: flex;
   align-items: center;
+}
+
+.header__languages .language-switcher {
+  margin-left: 0;
+  gap: 3px;
+}
+
+.header__languages .language-switcher button {
+  font-size: 19px;
 }
 
 /* --- BURGER MOBILE --- */
@@ -250,6 +275,7 @@
   }
 
   .header__container {
+    width: calc(100% - 40px);
     padding: 0 20px;
   }
 
@@ -307,37 +333,7 @@
     gap: 20px;
   }
 }
-/* Navigation de l’accueil */
-.header--home { padding: 14px 0; transition: background 250ms ease, padding 250ms ease; }
-.header--home .header__container { width: min(100% - 112px, 1440px); max-width: none; padding: 0; height: 54px; }
-.header--home .header__logo-image,
-.header--home.header--scrolled .header__logo-image { width: clamp(155px, 16vw, 225px); }
-.header--home .header__nav { gap: clamp(16px, 2vw, 32px); }
-.header--home .header__link {
-  font: 500 0.79rem/1.4 Arial, sans-serif;
-  letter-spacing: 0.065em;
-  text-transform: none;
-  color: #f5efe5 !important;
-  white-space: nowrap;
-}
-.header--home .header__link--active::after { height: 1px; background: #d3b580; }
-.header--home .header__link[href="/reservation"] {
-  padding: 10px 15px;
-  border: 1px solid #d3b580;
-  color: #e4c99b !important;
-}
-.header--home .header__link[href="/reservation"]::after { display: none; }
-.header--home .header__languages { margin-left: 0; }
-.header--home a:focus-visible { outline: 2px solid #d3b580; outline-offset: 4px; }
-.header--home .header__nav { gap: clamp(12px, 1.5vw, 26px); }
-.header--home .header__languages .language-switcher { margin-left: 0; gap: 3px; }
-.header--home .language-switcher button { font-size: 19px; }
-@media (max-width: 992px) {
-  .header--home .header__container { width: calc(100% - 40px); }
- 
-}
 @media (max-width: 640px) {
-  .header--home { padding: 8px 0; }
-  .header--home .header__container { width: calc(100% - 32px); height: 48px; }
+  .header { padding: 8px 0; }
+  .header__container { width: calc(100% - 32px); height: 48px; }
 }
- 
