@@ -43,9 +43,7 @@ function Header() {
 
   return (
     <header
-      className={`header ${location.pathname === "/" ? "header--home" : ""} ${
-        scrolled ? "header--scrolled" : "header--transparent"
-      }`}
+      className={`header ${scrolled ? "header--scrolled" : "header--transparent"}`}
     >
       <div className="header__container">
         <NavLink to="/" className="header__logo" onClick={closeMenu}>
