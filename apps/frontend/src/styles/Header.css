@@ -55,15 +55,15 @@
 }
 
 .header__logo-image {
-  height: 70px;
-  width: auto;
+  width: clamp(155px, 16vw, 225px);
+  height: auto;
   display: block;
   object-fit: contain;
-  transition: height 1.2s ease, transform 0.25s ease;
+  transition: width 1.2s ease, transform 0.25s ease;
 }
 
 .header--scrolled .header__logo-image {
-  height: 60px;
+  width: clamp(155px, 16vw, 225px);
 }
 
 /* --- NAVIGATION DESKTOP --- */
@@ -262,11 +262,12 @@
   }
 
   .header__logo-image {
-    height: 62px;
+    width: min(53vw, 205px);
+    height: auto;
   }
 
   .header--scrolled .header__logo-image {
-    height: 54px;
+    width: min(53vw, 205px);
   }
 }
 
@@ -285,11 +286,12 @@
   }
 
   .header__logo-image {
-    height: 58px;
+    width: min(53vw, 205px);
+    height: auto;
   }
 
   .header--scrolled .header__logo-image {
-    height: 50px;
+    width: min(53vw, 205px);
   }
 
   .header__mobile-top {
@@ -332,12 +334,10 @@
 .header--home .language-switcher button { font-size: 19px; }
 @media (max-width: 992px) {
   .header--home .header__container { width: calc(100% - 40px); }
-  .header--home .header__logo-image,
-  .header--home.header--scrolled .header__logo-image { width: min(53vw, 205px); }
+ 
 }
 @media (max-width: 640px) {
   .header--home { padding: 8px 0; }
   .header--home .header__container { width: calc(100% - 32px); height: 48px; }
 }
-
-.header--home .header__logo-image, .header--home.header--scrolled .header__logo-image { height: auto; }
+ 
