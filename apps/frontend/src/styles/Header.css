@@ -73,7 +73,7 @@
   color: #f5efe5 !important;
   text-decoration: none;
   font: 500 0.79rem/1.4 Arial, sans-serif;
-  text-transform: none;
+  text-transform: uppercase;
   letter-spacing: 0.065em;
   white-space: nowrap;
   position: relative;
@@ -97,8 +97,7 @@
   color: #c9a24b !important;
 }
 
-.header__link:hover::after,
-.header__link--active::after {
+.header__link:hover::after {
   width: 100%;
 }
 
@@ -113,12 +112,12 @@
 
 .header__link[href="/reservation"] {
   padding: 10px 15px;
-  border: 1px solid #d3b580;
+  border: 0;
   color: #e4c99b !important;
 }
 
 .header__link[href="/reservation"]::after {
-  display: none;
+  display: block;
 }
 
 .header a:focus-visible {

@@ -7,21 +7,40 @@
 
 .language-switcher button {
   background: transparent;
-  border: none;
+  border: 0;
   font-size: 22px;
   cursor: pointer;
-  padding: 0;
+  padding: 0 0 4px;
+  position: relative;
   transition: transform 0.2s ease;
 }
 
 .language-switcher button:hover {
   transform: scale(1.1);
 }
+
+.language-switcher button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #c9a24b;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.language-switcher button:hover::after {
+  transform: scaleX(1);
+}
+
 .language-switcher button {
   min-width: 28px;
   min-height: 32px;
-  border: 1px solid transparent;
-  border-radius: 4px;
 }
-.language-switcher button[aria-pressed="true"] { border-color: #d3b580; }
-.language-switcher button:focus-visible { outline: 2px solid #d3b580; outline-offset: 2px; }
+
+.language-switcher button:focus-visible {
+  outline: 2px solid #d3b580;
+  outline-offset: 2px;
+}
