@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "../styles/IntroAnimation.css";
 import logo from "../assets/logo-navbar-transparent.png";
 
-// Stock footage: Pexels 32143669, "Luxury Cars Parked Outside Four Seasons Hotel".
+// Stock footage: Pexels 8344927, "A Man Opening the Car Door for His Boss".
 function IntroAnimation({ onFinish }) {
   const [isLeaving, setIsLeaving] = useState(false);
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,7 +44,7 @@ function IntroAnimation({ onFinish }) {
         aria-hidden="true"
       >
         <source
-          src={`${process.env.PUBLIC_URL}/intro-hotel-mercedes.mp4`}
+          src={`${process.env.PUBLIC_URL}/intro-chauffeur-portiere.mp4`}
           type="video/mp4"
         />
       </video>
