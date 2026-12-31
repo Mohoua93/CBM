@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "../styles/IntroAnimation.css";
 import logo from "../assets/logo-navbar-transparent.png";
 
+// Stock footage: Pexels 15693479, "A green bridge with lights on it at night".
 function IntroAnimation({ onFinish }) {
   const [isLeaving, setIsLeaving] = useState(false);
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,11 +40,11 @@ function IntroAnimation({ onFinish }) {
         autoPlay={!prefersReducedMotion}
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         aria-hidden="true"
       >
         <source
-          src={`${process.env.PUBLIC_URL}/intro-paris-night.mp4`}
+          src={`${process.env.PUBLIC_URL}/intro-pont-chauffeur.mp4`}
           type="video/mp4"
         />
       </video>
@@ -53,9 +54,9 @@ function IntroAnimation({ onFinish }) {
         <span>EXCELLENCE · CONFORT · PRESTIGE</span>
       </div>
       <div className="intro__bottomline" aria-hidden="true">
-        <span>PARIS</span>
+        <span>CHAUFFEUR PRIVÉ</span>
         <i />
-        <span>TRANSPORT PRIVÉ</span>
+        <span>SERVICE PREMIUM</span>
       </div>
       <button className="intro__skip" type="button" onClick={skipIntro}>
         Passer l’introduction
