@@ -1,65 +1,60 @@
-import { useEffect, useState } from "react";
-import "../styles/IntroAnimation.css";
+import { useEffect, useRef } from "react";
 import logo from "../assets/logo-navbar-transparent.png";
+import "../styles/IntroAnimation.css";
 
-// Stock footage: Pexels 8344927, "A Man Opening the Car Door for His Boss".
+const STORAGE_KEY = "cbm-logo-intro-v1";
+const DURATION_MS = 2600;
+
+export function shouldPlayIntro() {
+  if (window.location.pathname !== "/") return false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return !sessionStorage.getItem(STORAGE_KEY);
+  } catch {
+    return true;
+  }
+}
+
 function IntroAnimation({ onFinish }) {
-  const [isLeaving, setIsLeaving] = useState(false);
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finished = useRef(false);
 
   useEffect(() => {
-    const exitTimer = window.setTimeout(
-      () => setIsLeaving(true),
-      prefersReducedMotion ? 250 : 5600,
-    );
-    const finishTimer = window.setTimeout(
-      onFinish,
-      prefersReducedMotion ? 700 : 6400,
-    );
-
-    return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(finishTimer);
+    const finish = () => {
+      if (finished.current) return;
+      finished.current = true;
+      try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch { /* stockage indisponible */ }
+      onFinish?.();
     };
-  }, [onFinish, prefersReducedMotion]);
-
-  const skipIntro = () => {
-    setIsLeaving(true);
-    window.setTimeout(onFinish, 350);
-  };
+    const timer = window.setTimeout(finish, DURATION_MS);
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" || event.key === "Enter" || event.key === " ") finish();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onFinish]);
 
   return (
-    <div
-      className={`intro${isLeaving ? " intro--leaving" : ""}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Introduction CBM Services & Cars"
-    >
-      <video
-        className="intro__video"
-        autoPlay={!prefersReducedMotion}
-        muted
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
+    <div className="intro" role="presentation">
+      <div className="intro__glow" />
+      <div className="intro__content">
+        <img className="intro__logo" src={logo} alt="CBM Services & Cars" />
+        <span className="intro__rule" />
+        <p className="intro__tagline">L’élégance de vos déplacements</p>
+      </div>
+      <button
+        className="intro__skip"
+        type="button"
+        onClick={() => {
+          finished.current = true;
+          try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch { /* stockage indisponible */ }
+          onFinish?.();
+        }}
+        aria-label="Passer l’introduction"
       >
-        <source
-          src={`${process.env.PUBLIC_URL}/intro-chauffeur-portiere.mp4`}
-          type="video/mp4"
-        />
-      </video>
-      <div className="intro__overlay" />
-      <div className="intro__brand">
-        <img src={logo} alt="CBM Services & Cars" />
-        <span>EXCELLENCE · CONFORT · PRESTIGE</span>
-      </div>
-      <div className="intro__bottomline" aria-hidden="true">
-        <span>CHAUFFEUR PRIVÉ</span>
-        <i />
-        <span>SERVICE PREMIUM</span>
-      </div>
-      <button className="intro__skip" type="button" onClick={skipIntro}>
-        Passer l’introduction
+        Passer <span aria-hidden="true">↗</span>
       </button>
     </div>
   );
