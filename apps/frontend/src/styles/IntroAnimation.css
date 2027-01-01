@@ -6,8 +6,8 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 46%, rgba(196, 163, 105, .13), transparent 34%),
-    linear-gradient(145deg, #101817 0%, #182421 55%, #101514 100%);
+    radial-gradient(ellipse at 50% 46%, rgba(196, 163, 105, .075), transparent 34%),
+    linear-gradient(145deg, #030404 0%, #080909 55%, #020303 100%);
   animation: intro-dissolve 650ms cubic-bezier(.7, 0, .3, 1) 1.95s both;
 }
 
