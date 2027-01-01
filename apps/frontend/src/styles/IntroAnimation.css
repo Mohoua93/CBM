@@ -22,6 +22,7 @@
 .intro__video {
   z-index: -2;
   object-fit: cover;
+  object-position: 60% center;
   transform: scale(1.04);
   animation: intro-camera 6.4s cubic-bezier(.16, .45, .2, 1) both;
 }
